@@ -1,0 +1,47 @@
+@startuml sequencia_chegada_navio
+' Chegada de um navio à Vports — slides 7 e 8 do deck (26 mensagens)
+' seta cheia = mensagem · tracejada = resposta (UML 2.5; Laudon, §12.3)
+title Chegada de um navio: preparar a escala (1–14) e confirmar e atracar (15–26)
+autonumber
+actor "Órgãos anuentes" as ANU
+actor "Agência de navegação" as AG
+participant "Porto Sem Papel" as PSP <<sistema>>
+actor "Navio (comandante)" as NAV
+participant "VTMIS (radar)" as VTMIS <<sistema>>
+participant "Plataforma" as PLAT <<sistema>> #3FD0DC
+actor "Operador do CCO" as CCO
+participant "TOS do terminal" as TOS <<sistema>>
+actor "Operador do terminal" as OPT
+
+== Parte 1 · preparar a escala ==
+AG -> PSP : cria o DUV
+PSP -> ANU : pede anuência
+ANU --> PSP : libera
+PSP -> PLAT : DUV + anuências (Integra PSP)
+activate PLAT
+AG -> PLAT : consulta a situação
+PLAT --> AG : anuências ok
+AG -> NAV : papelada liberada
+NAV -> VTMIS : sinal AIS
+VTMIS -> PLAT : previsão
+PLAT -> TOS : consulta a agenda do berço
+TOS --> PLAT : agenda livre
+PLAT -> PLAT : IA sugere
+PLAT -> CCO : sugestão
+CCO -> PLAT : aprova
+
+== Parte 2 · confirmar e atracar ==
+PLAT -> OPT : pede confirmação da atracação
+OPT --> PLAT : confirma
+PLAT -> TOS : grava a janela
+PLAT -> PSP : registra a programação
+PSP --> PLAT : programação registrada
+CCO -> PLAT : consulta
+PLAT --> CCO : pronta
+CCO -> PLAT : libera
+PLAT -> NAV : autoriza a entrada
+NAV -> VTMIS : sinal AIS
+VTMIS -> PLAT : atracou
+PLAT -> PSP : informa a atracação
+deactivate PLAT
+@enduml

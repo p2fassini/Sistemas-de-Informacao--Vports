@@ -1,0 +1,37 @@
+@startuml casos_de_uso
+' O que a plataforma faz, e para quem — slide 9 do deck
+' Números entre parênteses = mensagens do diagrama de sequência
+left to right direction
+actor "Agência de navegação" as AG
+actor "Operador do CCO (Vports)" as CCO
+actor "Operador do terminal" as OPT
+actor "Navio (comandante)" as NAV
+actor "Porto Sem Papel" as PSP <<sistema>>
+actor "TOS do terminal" as TOS <<sistema>>
+actor "VTMIS (radar)" as VTMIS <<sistema>>
+
+rectangle "Plataforma da Escala Integrada" {
+  usecase "UC1 Receber DUV e anuências (4)" as UC1 #FCEFE1
+  usecase "UC2 Receber posição (9, 25)" as UC2 #FCEFE1
+  usecase "UC3 Consultar agenda do berço (10, 11)" as UC3 #FCEFE1
+  usecase "UC4 Sugerir janela – IA (12)" as UC4 #C9EEF2
+  usecase "UC5 Aprovar janela de berço (13, 14)" as UC5 #C9EEF2
+  usecase "UC6 Confirmar a atracação (15, 16)" as UC6
+  usecase "UC7 Registrar no PSP e no TOS (17–19, 26)" as UC7 #FCEFE1
+  usecase "UC8 Autorizar a entrada (22, 23)" as UC8
+  usecase "UC9 Consultar a situação (5–6, 20–21)" as UC9
+}
+
+AG -- UC9
+CCO -- UC9
+CCO -- UC5
+CCO -- UC8
+OPT -- UC6
+NAV -- UC8
+UC1 -- PSP
+UC7 -- PSP
+UC7 -- TOS
+UC3 -- TOS
+UC2 -- VTMIS
+UC5 ..> UC4 : <<include>>
+@enduml

@@ -1,0 +1,37 @@
+@startuml objetos_exemplo_e123
+' Uma atracação de verdade, objeto por objeto — slide 11 do deck (dados fictícios)
+object "aurora : Navio" as aurora {
+  imo = 9000000
+  calado = 12,1 m
+  comprimento = 229 m
+}
+object "e123 : Escala" as e123 {
+  nDUV = 2026/000123
+  status = atracada
+  previsao = 16/11 5h30
+  chegou = 16/11 5h20
+  atracou = 16/11 6h15
+  saiu = (vazio)
+}
+object "j1 : JanelaBerco" as j1 {
+  inicio..fim = 16/11 6h → 20h
+  status = aprovada
+  origem = IA
+  confianca = 82%
+}
+object "b1 : Berco" as b1 {
+  codigo = B1
+  caladoMax = 12,5 m
+}
+object "anvisa : Anuencia" as anvisa {
+  orgao = Anvisa
+  status = liberada
+}
+aurora -- e123
+e123 -- anvisa
+e123 -- j1
+j1 -- b1
+note bottom of e123
+  Indicador: espera = atracou − chegou = 6h15 − 5h20 = 55 min
+end note
+@enduml

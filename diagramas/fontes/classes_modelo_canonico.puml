@@ -1,0 +1,48 @@
+@startuml classes_modelo_canonico
+' Modelo canônico da escala — slide 10 do deck (Laudon, §12.3, Fig. 12.8)
+' Cor = dono do dado: Vports (VTMIS e cadastro) · TOS · PSP · plataforma nova
+class Navio #3FD0DC {
+  + imo : String {id}
+  + nome : String
+  + calado : Metros
+  + comprimento : Metros
+}
+class Escala #E08A2C {
+  + nDUV : String {id}
+  + status : StatusEscala
+  + previsao : DataHora
+  + chegou, atracou, saiu : DataHora
+}
+class Anuencia #3FD0DC {
+  + orgao : Orgao
+  + status : Situacao
+  + dataHora : DataHora
+}
+class EventoEscala {
+  + tipo : TipoEvento
+  + dataHora : DataHora
+  + fonte : VTMIS | PSP | TOS
+  + payload : JSON
+}
+class JanelaBerco #E08A2C {
+  + inicio, fim : DataHora
+  + status : proposta | aprovada
+  + origem : IA | operador
+  + confianca : Percentual
+}
+class Berco #0A2A55 {
+  + codigo : String {id}
+  + caladoMax : Metros
+  + comprimentoMax : Metros
+}
+class Terminal #007C89 {
+  + cnpj : String {id}
+  + tos : SistemaExterno
+}
+Navio "1" -- "0..*" Escala
+Escala "1" -- "0..*" Anuencia
+Escala "1" *-- "1..*" EventoEscala : o evento não existe sem a escala
+Escala "1" -- "0..*" JanelaBerco
+JanelaBerco "0..*" -- "1" Berco
+Berco "1..*" -- "1" Terminal
+@enduml
